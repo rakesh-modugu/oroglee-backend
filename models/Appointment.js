@@ -25,6 +25,10 @@ const appointmentSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  status: {
+    type: String,
+    default: 'Booked',
+  },
 });
 
 module.exports = mongoose.model('Appointment', appointmentSchema);

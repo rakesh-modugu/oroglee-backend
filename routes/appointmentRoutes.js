@@ -39,4 +39,20 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+// PATCH toggle appointment status (Booked <-> Completed)
+router.patch('/:id/status', async (req, res) => {
+  try {
+    const appt = await Appointment.findById(req.params.id);
+    if (!appt) {
+      return res.status(404).json({ message: 'Appointment not found' });
+    }
+    appt.status = appt.status === 'Booked' ? 'Completed' : 'Booked';
+    await appt.save();
+    res.status(200).json(appt);
+  } catch (error) {
+    console.error('Status toggle error:', error);
+    res.status(500).json({ message: 'Failed to update status' });
+  }
+});
+
 module.exports = router;
